@@ -1,3 +1,5 @@
+import static java.lang.Math.random;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -116,5 +118,47 @@ public class Main {
         // - Añadir una estrategia "aleatoria" (a veces cambia, a veces no) y contar sus victorias.
 
         //
+
+        int partidas = 100;
+        int puertaAbierta = 0;
+        int victoriasManteniendo = 0;
+        int victoriasCambiando = 0;
+
+        for (int intentos = 1; intentos <= partidas; intentos++) {
+            int premio = (int) (Math.random() * 3);
+            int eleccion = (int) (Math.random() * 3);
+
+            if (eleccion == 1) {
+                if (premio == 2) {
+                    puertaAbierta = 3;
+                } else {
+                    puertaAbierta = 2;
+                }
+            } else if (eleccion == 2) {
+                if (premio == 1) {
+                    puertaAbierta = 3;
+                } else {
+                    puertaAbierta = 1;
+                }
+            } else if (eleccion == 3) {
+                if (premio == 1) {
+                    puertaAbierta = 2;
+                } else {
+                    puertaAbierta = 1;
+                }
+            }
+
+            if (eleccion == premio) {
+                victoriasManteniendo++;
+            } else {
+                victoriasCambiando++;
+            }
+        }
+        double porcentajeManteniendo = victoriasManteniendo * 100 / partidas;
+        double porcentajeCambiando = victoriasCambiando * 100 / partidas;
+
+        System.out.println("Partidas: " + partidas);
+        System.out.println("Victorias manteniendo: " + victoriasManteniendo + " (" + porcentajeManteniendo + "%)");
+        System.out.println("Victorias cambiando: " + victoriasCambiando + " (" + porcentajeCambiando + "%)");
     }
 }
